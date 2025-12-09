@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catálogo - La Casa de las Lanas</title>
+
+    <style>
+        :root{
+            --crema: #fff8f2;
+            --card: #fff;
+            --borde: #e7e3df;
+            --rosa: #d6a8a1;
+            --verde: #78a28f;
+            --azul: #7a94b8;
+            --texto: #333;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{
+            font-family: "Roboto", sans-serif;
+            background:var(--crema);
+            color:var(--texto);
+            line-height:1.5;
+        }
+
+        /* Header / nav */
+        header{
+            padding:18px 16px;
+            border-bottom:1px solid var(--borde);
+            background: #fff;
+        }
+        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+        nav {
+            display:flex;
+            justify-content:flex-end;
+            gap:16px;
+            align-items:center;
+            font-size:0.95rem;
+        }
+        nav a{ text-decoration:none; color:var(--texto); padding:6px 8px; }
+        nav a:hover{ color:var(--rosa); }
+
+        header h1{
+            font-family: "Merriweather", serif;
+            text-align:center;
+            color:var(--rosa);
+            margin-top:8px;
+            font-size:1.9rem;
+        }
+        header p{ text-align:center; color:#6b6b6b; margin-top:6px; font-size:0.95rem; }
+
+        main { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+        .hero {
+            display:flex;
+            gap:24px;
+            align-items:center;
+            justify-content:center;
+            margin-bottom:28px;
+        }
+        .hero .intro {
+            max-width:760px;
+            text-align:center;
+        }
+        .hero h2{
+            font-family:"Merriweather", serif;
+            color:var(--verde);
+            font-size:1.8rem;
+            margin-bottom:8px;
+        }
+        .hero p{ color:#6b6b6b; margin-bottom:12px; }
+
+        /* GRID de productos */
+        .grid {
+            display:grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap:20px;
+        }
+
+        /* tarjeta de producto */
+        .card {
+            background:var(--card);
+            border:1px solid var(--borde);
+            border-radius:10px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            box-shadow:0 6px 14px rgba(0,0,0,0.04);
+        }
+
+        .card .media {
+            width:100%;
+            padding-top:100%; /* caja cuadrada */
+            position:relative;
+            background:#f6f4f2;
+        }
+        .card .media img {
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+        }
+
+        .card .body {
+            padding:14px;
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+            flex:1;
+        }
+
+        .card h3{
+            font-size:1rem;
+            color:var(--azul);
+            margin-bottom:4px;
+        }
+        .card p { color:#666; font-size:0.9rem; margin-bottom:6px; }
+
+        .card .meta {
+            margin-top:auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:10px;
+        }
+
+        .price {
+            color:var(--rosa);
+            font-weight:700;
+        }
+
+        .btn {
+            background:var(--azul);
+            color:white;
+            border:none;
+            padding:8px 10px;
+            border-radius:8px;
+            text-decoration:none;
+            cursor:pointer;
+            font-weight:700;
+            font-size:.9rem;
+        }
+        .btn.secondary {
+            background:var(--verde);
+        }
+
+        /* fila de filtros (simples) */
+        .filters {
+            display:flex;
+            gap:12px;
+            margin-bottom:18px;
+            align-items:center;
+            justify-content:flex-end;
+        }
+        .filters select {
+            padding:8px 10px;
+            border-radius:8px;
+            border:1px solid var(--borde);
+            background:white;
+        }
+
+        /* footer pequeño */
+        footer { margin:40px 0 60px; text-align:center; color:#777; font-size:0.9rem; }
+
+        /* RESPONSIVE */
+        @media (max-width:1000px){
+            .grid{ grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width:760px){
+            nav{ justify-content:center; gap:12px; }
+            .grid{ grid-template-columns: repeat(2, 1fr); }
+            .hero{ flex-direction:column; gap:12px; }
+        }
+        @media (max-width:420px){
+            .grid{ grid-template-columns: 1fr; }
+            header h1{ font-size:1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="carrito.html">Mi Carrito(2)</a>
+            </nav>
+            <h1>🧶 La Casa de las Lanas</h1>
+            <p>Tu rincón cozy para aprender, tejer y crear.</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero container">
+            <div class="intro">
+                <h2>🛍️ Catálogo de Productos</h2>
+                <p>Explorá nuestras lanas, hilos y accesorios. Hacé click en "Agregar" para sumar al carrito.</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="filters">
+                <label for="sort">Ordenar</label>
+                <select id="sort" name="sort">
+                    <option value="pop">Más populares</option>
+                    <option value="price_asc">Precio: menor a mayor</option>
+                    <option value="price_desc">Precio: mayor a menor</option>
+                </select>
+            </div>
+
+            <!-- GRID: reemplazá las imágenes por tus urls si querés -->
+            <section class="grid" aria-label="Catálogo productos">
+
+                <!-- Producto 1 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800" alt="Lana Merino Rosa">
+                    </div>
+                    <div class="body">
+                        <h3>Lana Merino Premium (100g)</h3>
+                        <p>Suave, hipoalergénica — perfecta para prendas delicadas.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 2 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800" alt="Set de agujas">
+                    </div>
+                    <div class="body">
+                        <h3>Set de Agujas de Crochet</h3>
+                        <p>10 tamaños ergonómicos, ideal para largas sesiones.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 3 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800" alt="Hilo algodón">
+                    </div>
+                    <div class="body">
+                        <h3>Hilo Algodón Pima (50g)</h3>
+                        <p>Fresco y resistente, perfecto para verano.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 4 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=800" alt="Kit accesorios">
+                    </div>
+                    <div class="body">
+                        <h3>Kit de Accesorios Básicos</h3>
+                        <p>Tijeras, marcadores, aguja lanera y metro.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 5 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800" alt="Amigurumi">
+                    </div>
+                    <div class="body">
+                        <h3>Pack Amigurumi</h3>
+                        <p>Colores intensos y suavidad para crear tus personajes.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 6 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=800" alt="Merino">
+                    </div>
+                    <div class="body">
+                        <h3>Lana Merino (Pack colores)</h3>
+                        <p>Set de 5 ovillos con tonos seleccionados.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 7 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=800" alt="Telares">
+                    </div>
+                    <div class="body">
+                        <h3>Agujas de Tejer Profesionales</h3>
+                        <p>Calidad profesional, varios grosores.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 8 -->
+                <article class="card">
+                    <div class="media">
+                        <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=800" alt="Canasta lanas">
+                    </div>
+                    <div class="body">
+                        <h3>Canasta Organizadora</h3>
+                        <p>Perfecta para mantener tus proyectos ordenados.</p>
+                        <div class="meta">
+                            <span class="price">$12.000</span>
+                            <button class="btn">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- enlace al final -->
+            <div style="text-align:center; margin-top:24px;">
+                <a href="index.html" style="text-decoration:none; color:var(--rosa); font-weight:700;">← Volver a inicio</a>
+            </div>
+        </div>
+
+        <footer>
+            <div style="max-width:1200px;margin:32px auto 0;padding:0 20px;">
+                <p>© 2025 La Casa de las Lanas • Tu rincón para aprender y crear.</p>
+            </div>
+        </footer>
+    </main>
+
+</body>
+</html>

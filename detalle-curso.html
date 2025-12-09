@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Curso</title>
+
+    <style>
+        :root {
+            --rosa-suave: #e79ab2;
+            --crema: #fff8f2;
+            --borde: #e2d4c6;
+            --gris: #777;
+            --verde-suave: #85b8a6;
+            --card: #ffffff;
+        }
+
+        body {
+            background: var(--crema);
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* NAVBAR */
+        header {
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        nav {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            font-size: 1.1em;
+        }
+
+        nav a {
+            color: var(--gris);
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+
+        nav a.activo {
+            color: var(--rosa-suave);
+            font-weight: bold;
+            border-bottom: 2px solid var(--rosa-suave);
+        }
+
+        /* CONTENEDOR */
+        .curso-detalle {
+            max-width: 900px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--borde);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* IMAGEN */
+        .curso-detalle .img {
+            background: url("https://images.unsplash.com/photo-1589561253898-768105ca91a8?auto=format&fit=crop&w=1000&q=60") center/cover;
+            border-radius: 12px;
+            min-height: 300px;
+        }
+
+        /* TEXTO */
+        .curso-detalle h2 {
+            font-size: 1.8em;
+            color: var(--verde-suave);
+        }
+
+        .curso-detalle p {
+            color: var(--gris);
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .destacado {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+            color: var(--rosa-suave);
+        }
+
+        /* BOTÓN */
+        .btn-comprar {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: var(--rosa-suave);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn-comprar:hover {
+            background: #d08299;
+        }
+
+        /* SECCIÓN DESCRIPCIÓN EXTRA */
+        .bloque-info {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--borde);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .bloque-info h3 {
+            color: var(--verde-suave);
+            margin-bottom: 10px;
+        }
+
+        .bloque-info ul {
+            padding-left: 20px;
+            color: var(--gris);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="cursos.html" class="activo">Cursos</a>
+        <a href="carrito.html">Carrito</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Detalle del curso -->
+    <section class="curso-detalle">
+        <div class="img"></div>
+
+        <div>
+            <h2>Curso Básico de Crochet</h2>
+
+            <p>
+                Ideal si estás comenzando en el mundo del tejido.  
+                Aprenderás los puntos básicos, cómo leer patrones y realizar tu  
+                primer amigurumi desde cero.
+            </p>
+
+            <p class="destacado">Duración: 4 semanas | Precio: $15.000</p>
+
+            <a href="carrito.html" class="btn-comprar">Comprar Curso</a>
+        </div>
+    </section>
+
+    <!-- Información extendida -->
+    <section class="bloque-info">
+        <h3>Lo que incluye este curso</h3>
+        <ul>
+            <li>Acceso completo a las clases grabadas</li>
+            <li>PDFs descargables con puntos y patrones</li>
+            <li>Correcciones personalizadas del profesor</li>
+            <li>Grupo privado de apoyo para estudiantes</li>
+        </ul>
+    </section>
+
+</main>
+
+</body>
+</html>

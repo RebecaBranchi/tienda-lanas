@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra Exitosa</title>
+
+    <style>
+        :root {
+            --rosa-suave: #e79ab2;
+            --crema: #fff8f2;
+            --borde: #e2d4c6;
+            --gris: #777;
+            --verde-suave: #85b8a6;
+            --card: #ffffff;
+        }
+
+        body {
+            background: var(--crema);
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .contenedor {
+            background: var(--card);
+            border: 1px solid var(--borde);
+            padding: 40px 30px;
+            max-width: 420px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .icono {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--verde-suave);
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--gris);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        a {
+            display: inline-block;
+            background: var(--rosa-suave);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1em;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        a:hover {
+            background: #d08299;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+        <div class="icono">✔️</div>
+        <h2>¡Compra realizada con éxito!</h2>
+        <p>
+            Gracias por confiar en nosotros.  
+            Te enviamos un correo con todos los detalles y acceso al contenido.
+        </p>
+
+        <a href="index.html">Volver al inicio</a>
+    </div>
+
+</body>
+</html>

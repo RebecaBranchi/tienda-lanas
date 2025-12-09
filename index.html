@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanas & Cursos - Tienda de Costura y Tejido</title>
+
+    <!-- Fuentes -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* -------------------------------------- */
+        /* 1. PALETA COZY + GLOBALES */
+        /* -------------------------------------- */
+        :root {
+            --crema: #fefbf7;
+            --card: #ffffff;
+            --rosa-suave: #d6a8a1;
+            --rosa-oscuro: #b08079;
+            --verde-suave: #78a28f;
+            --azul-suave: #7a94b8;
+            --texto: #3c3c3c;
+            --borde: #e7e3df;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--crema);
+            font-family: 'Roboto', sans-serif;
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+
+
+        /* -------------------------------------- */
+        /* 2. HEADER */
+        /* -------------------------------------- */
+        header {
+            text-align: center;
+            padding: 20px 20px 10px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            list-style: none;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        nav a {
+            color: var(--texto);
+            text-decoration: none;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--rosa-suave);
+        }
+
+        header h1 {
+            font-family: "Merriweather", serif;
+            font-size: 2.4em;
+            color: var(--rosa-suave);
+            margin-top: 10px;
+        }
+
+        header p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+
+
+        /* -------------------------------------- */
+        /* 3. HERO */
+        /* -------------------------------------- */
+        #hero {
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+            gap: 40px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        #hero::before {
+            content: '';
+            width: 320px;
+            height: 260px;
+            border-radius: 10px;
+            background: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=60') center/cover no-repeat;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        #hero h2 {
+            font-size: 2em;
+            font-family: "Merriweather", serif;
+            color: var(--verde-suave);
+            margin-bottom: 10px;
+        }
+
+        #hero a {
+            display: inline-block;
+            margin-top: 20px;
+            /* separa el botón del párrafo */
+            padding: 10px 20px;
+            background: var(--rosa-suave);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #hero a:hover {
+            background: var(--rosa-oscuro);
+        }
+
+        /* ✨ Separador cute */
+        main>hr {
+            border: none;
+            border-top: 1px solid var(--borde);
+            height: 0;
+            margin: 40px 0;
+            position: relative;
+            background: none;
+            display: block;
+            overflow: visible;
+            /* 💥 ESTA ES LA CLAVE */
+        }
+
+        main>hr::before {
+            content: "✂️ 🧵 🧶 🌿 ✨";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--crema);
+            padding: 0 10px;
+            font-size: 1.1em;
+            line-height: 1;
+            color: var(--rosa-suave);
+            z-index: 2;
+        }
+
+
+
+
+        /* -------------------------------------- */
+        /* 4. GRIDS */
+        /* -------------------------------------- */
+        section {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        section h2 {
+            font-family: "Merriweather", serif;
+            font-size: 1.8em;
+            color: var(--texto);
+            margin-bottom: 20px;
+        }
+
+        /* Esto evita que el título entre en el grid */
+        #cursos h2,
+        #productos h2 {
+            grid-column: 1 / -1;
+        }
+
+        #cursos,
+        #productos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        /* Tarjetas */
+        article,
+        .producto {
+            background: var(--card);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: left;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* IMÁGENES DE CURSOS */
+        article:nth-of-type(1)::before {
+            content: "";
+            height: 130px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: url("https://images.unsplash.com/photo-1589561253898-768105ca91a8?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        article:nth-of-type(2)::before {
+            content: "";
+            height: 130px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: url("https://images.unsplash.com/photo-1589561253898-768105ca91a8?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        article:nth-of-type(3)::before {
+            content: "";
+            height: 130px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: url("https://images.unsplash.com/photo-1589561253898-768105ca91a8?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        article:nth-of-type(4)::before {
+            content: "";
+            height: 130px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: url("https://images.unsplash.com/photo-1589561253898-768105ca91a8?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        article h3 {
+            color: var(--verde-suave);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        article p:last-of-type {
+            color: var(--rosa-oscuro);
+            font-weight: bold;
+            margin-top: auto;
+            margin-bottom: 10px;
+        }
+
+        article a {
+            background: var(--verde-suave);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        article a:hover {
+            background: #6c9483;
+        }
+
+        #cursos>a.ver-mas-cursos {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--rosa-oscuro);
+            text-decoration: underline;
+            font-weight: bold;
+            display: block;
+        }
+
+        #cursos>a.ver-mas-cursos:hover {
+            color: var(--rosa-suave);
+        }
+
+
+
+        /* IMÁGENES DE PRODUCTOS */
+        .producto:nth-of-type(1)::before {
+            content: "";
+            height: 130px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background: url("https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        .producto:nth-of-type(2)::before {
+            content: "";
+            height: 130px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background: url("https://images.unsplash.com/photo-1579202673506-ca3ce28943ef?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        .producto:nth-of-type(3)::before {
+            content: "";
+            height: 130px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background: url("https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        .producto:nth-of-type(4)::before {
+            content: "";
+            height: 130px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background: url("https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=800&q=60") center/cover;
+        }
+
+        .producto h3 {
+            color: var(--azul-suave);
+            margin-bottom: 5px;
+        }
+
+        .producto p:last-of-type {
+            font-weight: bold;
+            color: var(--rosa-oscuro);
+            margin-top: auto;
+        }
+
+        .producto button {
+            background: var(--azul-suave);
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .producto button:hover {
+            background: #6a84a3;
+        }
+
+        #productos>a {
+            grid-column: 1 / -1;
+            color: var(--rosa-oscuro);
+            text-decoration: underline;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+
+
+        /* -------------------------------------- */
+        /* 5. CONTACTO */
+        /* -------------------------------------- */
+        #contacto {
+            padding: 40px 0;
+        }
+
+        #contacto form {
+            background: var(--card);
+            border: 1px solid var(--borde);
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        #contacto label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid var(--borde);
+            background: #faf7f3;
+        }
+
+        #contacto input[type="submit"] {
+            background: var(--azul-suave);
+            color: white;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            padding: 10px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        #contacto input[type="submit"]:hover {
+            background: #6a84a3;
+        }
+
+
+
+        /* -------------------------------------- */
+        /* 6. FOOTER COZY */
+        /* -------------------------------------- */
+        footer {
+            margin-top: 50px;
+            padding: 30px 15px;
+            background: #f7f3ef;
+            border-top: 1px solid var(--borde);
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer .redes {
+            margin-top: 10px;
+            font-size: 1.4em;
+        }
+
+        footer .redes span {
+            margin: 0 8px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        footer .redes span:hover {
+            color: var(--rosa-suave);
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#productos">Tienda</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="carrito.html">Mi Carrito (2)</a></li>
+            </ul>
+        </nav>
+
+        <h1>🧶 La Casa de las Lanas 🧶</h1>
+        <p>Tu rincón para aprender, tejer y crear.</p>
+    </header>
+
+
+
+    <main>
+
+        <!-- HERO -->
+        <section id="hero">
+            <div>
+                <h2>✨ Aprende a Tejer desde Cero ✨</h2>
+                <p>Inscríbete hoy en nuestro curso estrella y recibe un 10% de descuento en tu primera compra de lanas.
+                </p>
+                <a href="#cursos">Ver Cursos</a>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- CURSOS -->
+       <section id="cursos">
+    <h2>📚 Nuestros Cursos de Costura y Tejido</h2>
+
+    <article>
+        <h3>Curso Básico de Crochet</h3>
+        <p>Aprende los puntos fundamentales, lectura de patrones y a crear tu primer amigurumi.</p>
+        <p>Duración: 4 semanas | Precio: $12.000</p>
+        <a href="#">Más Información</a>
+    </article>
+
+    <article>
+        <h3>Tejido a Dos Agujas (Intermedio)</h3>
+        <p>Técnicas de aumento, disminución y desarrollo de prendas complejas.</p>
+        <p>Duración: 6 semanas | Precio: $12.000</p>
+        <a href="#">Más Información</a>
+    </article>
+
+    <article>
+        <h3>Costura Creativa para Principiantes</h3>
+        <p>Uso de máquina de coser, patrones y confección de un bolso.</p>
+        <p>Duración: 5 semanas | Precio: $12.000</p>
+        <a href="#">Más Información</a>
+    </article>
+
+    <article>
+        <h3>Curso de Amigurumi Avanzado</h3>
+        <p>Técnicas 3D, cambios de color y diseño de personajes.</p>
+        <p>Duración: 8 semanas | Precio: $12.000</p>
+        <a href="#">Más Información</a>
+    </article>
+
+    <a href="cursos.html" class="ver-mas-cursos">Ver todos los cursos</a>
+</section>
+
+        <hr>
+
+        <!-- PRODUCTOS -->
+        <section id="productos">
+            <h2>🛍️ Tienda de Lanas e Insumos</h2>
+
+            <div class="producto">
+                <h3>Lana Merino Premium (100gr)</h3>
+                <p>Lana suave e hipoalergénica. Perfecta para prendas delicadas.</p>
+                <p>$12.000</p>
+                <button>Agregar al Carrito</button>
+            </div>
+
+            <div class="producto">
+                <h3>Set de Agujas de Crochet Ergonómicas</h3>
+                <p>10 tamaños, agarre cómodo y diseño profesional.</p>
+                <p>$12.000</p>
+                <button>Agregar al Carrito</button>
+            </div>
+
+            <div class="producto">
+                <h3>Hilo de Algodón Pima (50gr)</h3>
+                <p>Fresco, resistente y perfecto para verano.</p>
+                <p>$12.000</p>
+                <button>Agregar al Carrito</button>
+            </div>
+
+            <div class="producto">
+                <h3>Kit de Accesorios Básicos</h3>
+                <p>Tijeras, marcadores, aguja lanera y metro.</p>
+                <p>$12.000</p>
+                <button>Agregar al Carrito</button>
+            </div>
+
+            <a href="catalogo.html">Ver Catálogo Completo</a>
+        </section>
+
+        <hr>
+
+        <!-- CONTACTO -->
+        <section id="contacto">
+            <h2>📞 Contáctanos</h2>
+            <form action="#">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" rows="4" required></textarea>
+
+                <input type="submit" value="Enviar Consulta">
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 La Casa de las Lanas. Todos los derechos reservados.</p>
+        <p>Seguinos en redes:</p>
+
+        <div class="redes">
+            <span>📸</span>
+            <span>📘</span>
+            <span>🎥</span>
+            <span>📌</span>
+        </div>
+    </footer>
+
+</body>
+
+</html>

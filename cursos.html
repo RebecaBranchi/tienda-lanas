@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos</title>
+
+    <style>
+        /* ======== VARIABLES ======== */
+        :root {
+            --rosa-suave: #e79ab2;
+            --crema: #fff8f2;
+            --borde: #e2d4c6;
+            --gris: #777;
+        }
+
+        body {
+            background: var(--crema);
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* ======== NAVBAR ======== */
+        header {
+            background: white;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        nav {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            font-size: 1.1em;
+        }
+
+        nav a {
+            color: var(--gris);
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+
+        nav a.activo {
+            color: var(--rosa-suave);
+            font-weight: bold;
+            border-bottom: 2px solid var(--rosa-suave);
+        }
+
+        /* ======== CONTENIDO PRINCIPAL ======== */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* ======== SEPARADOR ======== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--borde);
+            height: 0;
+            margin: 40px 0;
+            position: relative;
+            background: none;
+        }
+
+        hr::before {
+            content: "📚 ✂️ 🧵 ✨";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--crema);
+            padding: 0 10px;
+            color: var(--rosa-suave);
+            font-size: 1.1em;
+        }
+
+        /* ======== GRID ======== */
+        .curso-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* ======== CARD ======== */
+        .curso {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease;
+        }
+
+        .curso:hover {
+            transform: translateY(-4px);
+        }
+
+        .curso img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .curso-contenido {
+            padding: 15px;
+        }
+
+        .curso h3 {
+            margin: 0 0 8px;
+        }
+
+        .curso p {
+            margin: 0;
+            color: var(--gris);
+            font-size: 0.95em;
+        }
+
+        .precio {
+            display: block;
+            margin-top: 10px;
+            color: var(--rosa-suave);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .btn {
+            margin-top: 15px;
+            display: inline-block;
+            padding: 10px 15px;
+            background: var(--rosa-suave);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="cursos.html" class="activo">Cursos</a>
+            <a href="carrito.html">Carrito</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>✨ Nuestros Cursos ✨</h2>
+        <p class="descripcion">Aprende a tejer paso a paso con nuestras clases exclusivas</p>
+
+        <hr>
+
+        <section class="curso-grid">
+
+            <div class="curso">
+                <img src="https://picsum.photos/400?random=21" alt="Curso Crochet">
+                <div class="curso-contenido">
+                    <h3>Curso de Crochet Inicial</h3>
+                    <p>Ideal para principiantes, desde cómo sostener la aguja hasta tus primeras formas.</p>
+                    <span class="precio">$12.000</span>
+                    <a href="detalle-curso.html" class="btn">Comprar Curso</a>
+                </div>
+            </div>
+
+            <div class="curso">
+                <img src="https://picsum.photos/400?random=22" alt="Curso Agujas">
+                <div class="curso-contenido">
+                    <h3>Amigurumis para Principiantes</h3>
+                    <p>Aprende a hacer peluches adorables usando técnicas simples y efectivas.</p>
+                    <span class="precio">$18.000</span>
+                    <a href="detalle-curso.html" class="btn">Comprar Curso</a>
+
+                </div>
+            </div>
+
+            <div class="curso">
+                <img src="https://picsum.photos/400?random=23" alt="Curso Lanas">
+                <div class="curso-contenido">
+                    <h3>Tejido Dos Agujas</h3>
+                    <p>Puntos básicos, cómo iniciar, cerrar y hacer tus primeras prendas.</p>
+                    <span class="precio">$15.000</span>
+                    <a href="detalle-curso.html" class="btn">Comprar Curso</a>
+
+                </div>
+            </div>
+
+            <div class="curso">
+                <img src="https://picsum.photos/400?random=24" alt="Curso Avanzado">
+                <div class="curso-contenido">
+                    <h3>Crochet Avanzado</h3>
+                    <p>Aprende patrones más complejos y terminaciones profesionales.</p>
+                    <span class="precio">$22.000</span>
+                    <a href="detalle-curso.html" class="btn">Comprar Curso</a>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+
+</html>
