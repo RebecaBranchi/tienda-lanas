@@ -7,6 +7,27 @@
     <title>Cursos</title>
 
     <style>
+        @media (max-width: 480px) {
+
+            nav {
+                display: flex;
+                justify-content: space-between;
+                /* Evita que se aplasten en el centro */
+                padding: 0 12px;
+                font-size: 0.95em;
+                /* Reduce un poquito tamaño */
+                gap: 0;
+            }
+
+            nav a {
+                padding: 5px 4px;
+                /* Reduce padding */
+                flex: 1;
+                /* Cada item ocupa el mismo ancho */
+                text-align: center;
+            }
+        }
+
         /* ======== VARIABLES ======== */
         :root {
             --rosa-suave: #e79ab2;

@@ -1,11 +1,89 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalle del Curso</title>
 
     <style>
+        /* ======== RESPONSIVE ======== */
+        @media (max-width: 768px) {
+
+            /* Navbar igual que las otras */
+            nav {
+                display: flex;
+                justify-content: space-between;
+                padding: 0 12px;
+                font-size: 0.95em;
+                gap: 0;
+            }
+
+            nav a {
+                padding: 5px 4px;
+                flex: 1;
+                text-align: center;
+            }
+
+            /* Detalle del curso */
+            .curso-detalle {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .curso-detalle .img {
+                width: 100%;
+                min-height: 200px;
+                max-height: 240px;
+            }
+
+            .curso-detalle h2 {
+                font-size: 1.5em;
+                text-align: center;
+            }
+
+            .curso-detalle p {
+                font-size: 1em;
+            }
+
+            .destacado {
+                text-align: center;
+                font-size: 1.2em;
+            }
+
+            .btn-comprar {
+                width: 100%;
+                text-align: center;
+                padding: 14px;
+                font-size: 1em;
+            }
+
+            /* Bloque extra */
+            .bloque-info {
+                padding: 20px;
+            }
+        }
+
+        /* ======== MOBILE PETIT (375–430px) ======== */
+        @media (max-width: 430px) {
+
+            .curso-detalle {
+                padding: 15px;
+            }
+
+            .curso-detalle .img {
+                min-height: 160px;
+                max-height: 200px;
+            }
+
+            nav {
+                font-size: 0.9em;
+            }
+        }
+
         :root {
             --rosa-suave: #e79ab2;
             --crema: #fff8f2;
@@ -60,14 +138,19 @@
             padding: 25px;
             border-radius: 10px;
             border: 1px solid var(--borde);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
         /* IMAGEN */
         .curso-detalle .img {
             background: url("https://images.unsplash.com/photo-1589561253898-768105ca91a8?auto=format&fit=crop&w=1000&q=60") center/cover;
+            width: 100%;
+            height: auto;
+            min-height: 200px;
+            max-height: 300px;
             border-radius: 12px;
-            min-height: 300px;
+            background-size: cover;
+            background-position: center;
         }
 
         /* TEXTO */
@@ -114,7 +197,7 @@
             padding: 25px;
             border-radius: 10px;
             border: 1px solid var(--borde);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
         .bloque-info h3 {
@@ -132,47 +215,48 @@
 
 <body>
 
-<header>
-    <nav>
-        <a href="index.html">Inicio</a>
-        <a href="cursos.html" class="activo">Cursos</a>
-        <a href="carrito.html">Carrito</a>
-    </nav>
-</header>
+    <header>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="cursos.html" class="activo">Cursos</a>
+            <a href="carrito.html">Carrito</a>
+        </nav>
+    </header>
 
-<main>
+    <main>
 
-    <!-- Detalle del curso -->
-    <section class="curso-detalle">
-        <div class="img"></div>
+        <!-- Detalle del curso -->
+        <section class="curso-detalle">
+            <div class="img"></div>
 
-        <div>
-            <h2>Curso Básico de Crochet</h2>
+            <div>
+                <h2>Curso Básico de Crochet</h2>
 
-            <p>
-                Ideal si estás comenzando en el mundo del tejido.  
-                Aprenderás los puntos básicos, cómo leer patrones y realizar tu  
-                primer amigurumi desde cero.
-            </p>
+                <p>
+                    Ideal si estás comenzando en el mundo del tejido.
+                    Aprenderás los puntos básicos, cómo leer patrones y realizar tu
+                    primer amigurumi desde cero.
+                </p>
 
-            <p class="destacado">Duración: 4 semanas | Precio: $15.000</p>
+                <p class="destacado">Duración: 4 semanas | Precio: $15.000</p>
 
-            <a href="carrito.html" class="btn-comprar">Comprar Curso</a>
-        </div>
-    </section>
+                <a href="carrito.html" class="btn-comprar">Comprar Curso</a>
+            </div>
+        </section>
 
-    <!-- Información extendida -->
-    <section class="bloque-info">
-        <h3>Lo que incluye este curso</h3>
-        <ul>
-            <li>Acceso completo a las clases grabadas</li>
-            <li>PDFs descargables con puntos y patrones</li>
-            <li>Correcciones personalizadas del profesor</li>
-            <li>Grupo privado de apoyo para estudiantes</li>
-        </ul>
-    </section>
+        <!-- Información extendida -->
+        <section class="bloque-info">
+            <h3>Lo que incluye este curso</h3>
+            <ul>
+                <li>Acceso completo a las clases grabadas</li>
+                <li>PDFs descargables con puntos y patrones</li>
+                <li>Correcciones personalizadas del profesor</li>
+                <li>Grupo privado de apoyo para estudiantes</li>
+            </ul>
+        </section>
 
-</main>
+    </main>
 
 </body>
+
 </html>

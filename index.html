@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Lanas & Cursos - Tienda de Costura y Tejido</title>
 
     <!-- Fuentes -->
@@ -12,6 +13,131 @@
         rel="stylesheet">
 
     <style>
+        /* ====================================================== */
+        /* 📱 RESPONSIVIDAD BÁSICA (FAKE PERO FUNCIONA JOYA) */
+        /* ====================================================== */
+
+        /* ------------------------------ */
+        /* TABLET (768px – 1023px) */
+        /* ------------------------------ */
+        @media (max-width: 1024px) {
+
+            /* HERO en columna */
+            #hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #hero::before {
+                width: 100%;
+                max-width: 400px;
+                height: 250px;
+            }
+
+            /* Grids a 2 columnas */
+            #cursos,
+            #productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Nav más espacioso */
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+        }
+
+
+
+        /* ------------------------------ */
+        /* MÓVIL (≤ 480px) */
+        /* ------------------------------ */
+        @media (max-width: 480px) {
+
+            main {
+                padding: 12px;
+                /* achica el margen */
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 0 5px;
+            }
+
+            #hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 20px 0;
+            }
+
+            #hero::before {
+                width: 100%;
+                max-width: 280px;
+                height: 200px;
+            }
+
+            #hero h2 {
+                font-size: 1.6em;
+                padding: 0 8px;
+            }
+
+            section h2 {
+                font-size: 1.6em;
+            }
+
+            #cursos,
+            #productos {
+                display: grid;
+                grid-template-columns: 1fr !important;
+                width: 100%;
+                max-width: 100%;
+                overflow: hidden;
+            }
+
+            /* Obligo a cada card a ajustarse al ancho del contenedor */
+            #cursos article,
+            #productos .producto {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+
+            /* Ajusto títulos que eran demasiado largos y ensanchaban la card */
+            #cursos article h3,
+            #productos .producto h3 {
+                font-size: 1.05rem;
+                word-wrap: break-word;
+                line-height: 1.25;
+            }
+
+            /* Ajusto íconos para que no ensanchen todo */
+            #cursos article h3 span,
+            #productos .producto h3 span {
+                font-size: 1rem;
+            }
+
+            /* Ajusto layout para que no se salga ni medio pixel */
+            main,
+            section {
+                padding-left: 0;
+                padding-right: 0;
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
         /* -------------------------------------- */
         /* 1. PALETA COZY + GLOBALES */
         /* -------------------------------------- */
@@ -466,39 +592,39 @@
         <hr>
 
         <!-- CURSOS -->
-       <section id="cursos">
-    <h2>📚 Nuestros Cursos de Costura y Tejido</h2>
+        <section id="cursos">
+            <h2>📚 Nuestros Cursos de Costura y Tejido</h2>
 
-    <article>
-        <h3>Curso Básico de Crochet</h3>
-        <p>Aprende los puntos fundamentales, lectura de patrones y a crear tu primer amigurumi.</p>
-        <p>Duración: 4 semanas | Precio: $12.000</p>
-        <a href="#">Más Información</a>
-    </article>
+            <article>
+                <h3>Curso Básico de Crochet</h3>
+                <p>Aprende los puntos fundamentales, lectura de patrones y a crear tu primer amigurumi.</p>
+                <p>Duración: 4 semanas | Precio: $12.000</p>
+                <a href="#">Más Información</a>
+            </article>
 
-    <article>
-        <h3>Tejido a Dos Agujas (Intermedio)</h3>
-        <p>Técnicas de aumento, disminución y desarrollo de prendas complejas.</p>
-        <p>Duración: 6 semanas | Precio: $12.000</p>
-        <a href="#">Más Información</a>
-    </article>
+            <article>
+                <h3>Tejido a Dos Agujas (Intermedio)</h3>
+                <p>Técnicas de aumento, disminución y desarrollo de prendas complejas.</p>
+                <p>Duración: 6 semanas | Precio: $12.000</p>
+                <a href="#">Más Información</a>
+            </article>
 
-    <article>
-        <h3>Costura Creativa para Principiantes</h3>
-        <p>Uso de máquina de coser, patrones y confección de un bolso.</p>
-        <p>Duración: 5 semanas | Precio: $12.000</p>
-        <a href="#">Más Información</a>
-    </article>
+            <article>
+                <h3>Costura Creativa para Principiantes</h3>
+                <p>Uso de máquina de coser, patrones y confección de un bolso.</p>
+                <p>Duración: 5 semanas | Precio: $12.000</p>
+                <a href="#">Más Información</a>
+            </article>
 
-    <article>
-        <h3>Curso de Amigurumi Avanzado</h3>
-        <p>Técnicas 3D, cambios de color y diseño de personajes.</p>
-        <p>Duración: 8 semanas | Precio: $12.000</p>
-        <a href="#">Más Información</a>
-    </article>
+            <article>
+                <h3>Curso de Amigurumi Avanzado</h3>
+                <p>Técnicas 3D, cambios de color y diseño de personajes.</p>
+                <p>Duración: 8 semanas | Precio: $12.000</p>
+                <a href="#">Más Información</a>
+            </article>
 
-    <a href="cursos.html" class="ver-mas-cursos">Ver todos los cursos</a>
-</section>
+            <a href="cursos.html" class="ver-mas-cursos">Ver todos los cursos</a>
+        </section>
 
         <hr>
 
